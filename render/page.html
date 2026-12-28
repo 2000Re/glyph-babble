@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fff;color:#000;font-family:"DejaVu Sans","Noto Sans CJK JP",sans-serif}
+.k{position:absolute;top:300px;height:1100px;left:60px;right:60px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;line-height:1.3}
+.k span{display:inline-block}
+.lab{position:absolute;top:1520px;left:0;right:0;text-align:center;font-size:56px;letter-spacing:2px}
+.src{position:absolute;bottom:40px;left:40px;right:40px;text-align:center;font-size:22px;color:#999}
+</style></head><body>
+<div class="k" id="k"></div>
+
+<script>let D,sp=[];const $=i=>document.getElementById(i);
+function setData(d){D=d;let w=null,n=0;
+ for(const c of [...d.k]){n++;if(!w||c===" "||n>12){n=0;w=document.createElement("span");w.style.whiteSpace="nowrap";$("k").appendChild(w);}
+  const s=document.createElement("span");s.textContent=c===" "?"\u00a0":c;w.appendChild(s);sp.push(s);}
+ let fs=180;const k=$("k");k.style.fontSize=fs+"px";while((k.scrollHeight>1100||k.scrollWidth>960)&&fs>30){fs-=4;k.style.fontSize=fs+"px";}}
+function render(t){let cur=null;D.segs.forEach(s=>{if(t>=s.a-0.3&&t<s.b+0.5)cur=s;});
+ 
+ sp.forEach((e,j)=>{let y=0;if(cur&&t>=cur.a&&t<cur.b){const k=Math.floor((t-cur.a)/cur.step);if(k===j){y=-30*Math.sin(((t-cur.a)/cur.step-k)*Math.PI);}}
+  e.style.transform=`translateY(${y}px)`;});}
+</script></body></html>
