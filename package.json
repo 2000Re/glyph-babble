@@ -1,0 +1,6 @@
+{
+  "name": "glyph-babble",
+  "private": true,
+  "description": "動画の画面を描く(render/render.js)",
+  "dependencies": { "playwright": "1.63.0" }
+}

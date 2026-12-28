@@ -1,0 +1,164 @@
+name: post
+
+# 1回分の Shorts を作って YouTube に投稿する(make_video.py で作り、youtube_upload.py で上げる)。
+# 定期実行は毎日 23:47 UTC(日本時間 8:47、アメリカ東部 18:47)。リポジトリ変数 AUTO_POST が true のときだけ動き、公開で投稿する。
+# 前の公開から MIN_HOURS(リポジトリ変数、なければ 20)時間たっていなければとばす。
+on:
+  schedule:
+    - cron: "47 23 * * *"
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "回の番号(空なら次の回)"
+        required: false
+      dry_run:
+        description: "動画を作るだけで投稿しない"
+        type: boolean
+        default: false
+      privacy:
+        description: "公開設定(テストは private)"
+        type: choice
+        options: [private, unlisted, public]
+        default: private
+
+concurrency:
+  group: post
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  check:
+    if: ${{ github.event_name != 'schedule' || vars.AUTO_POST == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.next.outputs.skip }}
+      episode: ${{ steps.next.outputs.episode }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: next
+        env:
+          EPISODE: ${{ inputs.episode }}
+          MIN_HOURS: ${{ vars.MIN_HOURS }}
+        run: |
+          if [ -n "$EPISODE" ]; then
+            { echo "skip=false"; echo "episode=$EPISODE"; } >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 next_episode.py --scheduled
+          else
+            python3 next_episode.py
+          fi
+
+  generate:
+    needs: check
+    if: ${{ needs.check.outputs.skip != 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install ffmpeg and fonts (time limit and retries)
+        timeout-minutes: 15
+        run: |
+          for i in 1 2 3; do
+            if sudo timeout 240 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update && \
+               sudo timeout 240 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-dejavu-core; then
+              exit 0
+            fi
+            echo "インストールに失敗($i 回目)。30秒待ってやり直します"
+            sleep 30
+          done
+          exit 1
+      - name: Install numpy and the browser for drawing frames
+        run: |
+          pip install numpy==2.3.5
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Check that every symbol is drawn in black
+        run: |
+          python3 -c "import json;json.dump(sorted(set(json.load(open('okchars.json'))+json.load(open('parts_ok.json')))),open('check.json','w'))"
+          node tools/colorcheck.js check.json check_ok.json
+          python3 -c "import json;a=json.load(open('check.json'));b=set(json.load(open('check_ok.json')));bad=[c for c in a if c not in b];print('黒く出ない文字:',bad);exit(1 if bad else 0)"
+      - name: Make the video
+        env:
+          EPISODE: ${{ needs.check.outputs.episode }}
+        run: python make_video.py "$EPISODE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            out/meta.json
+            out/*.mp4
+          retention-days: 14
+
+  upload:
+    needs: generate
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      token_invalid: ${{ steps.upload.outputs.token_invalid }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          name: video
+          path: out
+      - name: Upload to YouTube
+        id: upload
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+          PRIVACY: ${{ github.event_name == 'schedule' && 'public' || inputs.privacy }}
+        run: python youtube_upload.py --dir out --privacy "$PRIVACY"
+      - name: Commit upload history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          id=$(python -c 'import json;print(json.load(open("out/meta.json"))["id"])')
+          git add upload_history.json
+          git commit -m "Upload $id"
+          for i in 1 2 3 4; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((2 ** i))
+          done
+          exit 1
+
+  notify-failure:
+    needs: [check, generate, upload]
+    if: ${{ failure() || cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Open or update an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TOKEN_INVALID: ${{ needs.upload.outputs.token_invalid }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$TOKEN_INVALID" = "true" ]; then
+            label=token-invalid; title="YouTubeのリフレッシュトークンが無効になりました"
+            body="READMEの手順で再取得し、Secretsの YT_REFRESH_TOKEN を更新してください。"
+          else
+            label=post-failure; title="自動投稿が失敗しました"; body="ログを確認してください。"
+          fi
+          gh label create "$label" --color d73a4a --force >/dev/null
+          existing=$(gh issue list --label "$label" --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "再発: $RUN_URL"
+          else
+            gh issue create --label "$label" --title "$title" --body "$body"$'\n\n'"$RUN_URL"
+          fi

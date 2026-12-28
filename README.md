@@ -55,3 +55,49 @@ python3 make_video.py 1
   `Voice (animal, robot): animalese.js by Josh Simmons, CC BY 4.0`
 - beep・glitch・8bit はこのリポジトリのコードで作る音で、録音は使っていない。
 - API キーや認証情報はコードに直書きしない。
+
+## 投稿
+
+- 題名は「How to pronounce ○○」。○○は、顔文字の回なら最初の顔文字、記号の回なら最初の16文字(`<` `>` は外す)。
+- 説明欄に、読ませた文字の全文と、animalese.js のクレジットを入れる。カテゴリはエンターテイメント。
+- `.github/workflows/post.yml` が毎日 23:47 UTC(日本時間 8:47)に動く。リポジトリ変数 `AUTO_POST` が `true` のときだけ。
+  前の公開から `MIN_HOURS`(なければ 20)時間たっていなければとばす。
+- 回の番号は、公開した回の数 + 1(`next_episode.py`、`upload_history.json`)。
+- 失敗すると Issue(post-failure、token-invalid)が開く。
+- 作る前に、使う記号がすべて黒く出るかを Actions の上でも確かめる(1つでも外れたら止まる)。
+
+## 自動投稿のセットアップ
+
+### 1. YouTube チャンネル
+
+新しいチャンネル(ブランドアカウント)を作る。
+
+### 2. リフレッシュトークン(ローカルPCで一度だけ)
+
+Google Cloud の OAuth クライアントは、地図で見る日本の地震(jishin-chizu)と同じものを使える。
+そのときダウンロードした `client_secret_xxx.json` を使う。
+
+```bash
+pip install google-auth-oauthlib
+```
+
+```bash
+python3 get_youtube_refresh_token.py client_secret_xxx.json
+```
+
+ブラウザが開いたら、アカウント選択で **新しいチャンネル** を選ぶ。最後に出る値を、次の Secrets に登録する。値はチャットなどに貼らない。
+
+### 3. GitHub(Settings → Secrets and variables → Actions)
+
+| 種類 | 名前 | 中身 |
+|---|---|---|
+| Secret | `YT_CLIENT_ID` | OAuth クライアント ID |
+| Secret | `YT_CLIENT_SECRET` | OAuth クライアントシークレット |
+| Secret | `YT_REFRESH_TOKEN` | 手順2で出た値 |
+| Secret | `YT_CHANNEL_ID` | 手順2で出たチャンネル ID(違うチャンネルに上げないための確認) |
+| Variable | `AUTO_POST` | `true` で定期投稿を動かす |
+| Variable | `MIN_HOURS` | 前の公開から何時間あけるか(なければ 20) |
+
+### 4. 試す
+
+Actions → post → Run workflow で、privacy を private にして1本上げる。うまくいったら `AUTO_POST` を `true` にする。

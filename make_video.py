@@ -1,4 +1,4 @@
-"""n 回目の動画を out/<n>.mp4 に作る。  python3 make_video.py 7
+"""n 回目の動画を作る。  python3 make_video.py 7  → out/7.mp4 と out/meta.json(題名・説明など、投稿用)
 白い背景に黒い文字だけ。声は1種類。鳴っている記号が1文字ずつ跳ねる。"""
 import json, subprocess, sys
 from pathlib import Path
@@ -23,7 +23,21 @@ def build(n):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(wav), "-c:v", "copy",
                     "-c:a", "aac", "-b:a", "160k", "-shortest", str(mp4)], check=True)
     silent.unlink()
+    (out / "meta.json").write_text(json.dumps(meta(ep, mp4.name), ensure_ascii=False, indent=1))
     print(mp4, ep["voice"], ep["kind"], L)
+
+CREDIT = "Voice (animal, robot): animalese.js by Josh Simmons, CC BY 4.0 https://github.com/Acedio/animalese.js"
+
+def meta(ep, video):
+    """投稿用の題名「How to pronounce ○○」と説明。○○は顔文字の回なら最初の顔文字、記号の回なら最初の16文字。
+    題名に使えない < > は外し、100文字以内にする。"""
+    head = ep["text"].split(" ")[0] if ep["kind"] == "kaomoji" else ep["text"][:16]
+    head = head.replace("<", "").replace(">", "").strip()
+    title = f"How to pronounce {head}"[:100]
+    desc = "\n".join(["How to pronounce this:", "", ep["text"].replace("<", "").replace(">", ""), "",
+                      CREDIT, "", "#shorts"])
+    return {"id": f"ep-{ep['n']}", "n": ep["n"], "title": title, "description": desc,
+            "tags": ["kaomoji", "tts", "glitch", "symbols", "shorts"], "video": video, "short": True}
 
 if __name__ == "__main__":
     build(int(sys.argv[1]))

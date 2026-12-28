@@ -2,3 +2,5 @@ out/
 __pycache__/
 pool.json
 node_modules/
+check.json
+check_ok.json
