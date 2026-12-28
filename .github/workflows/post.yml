@@ -1,13 +1,16 @@
 name: post
 
 # 1回分の Shorts を作って YouTube に投稿する(make_video.py で作り、youtube_upload.py で上げる)。
-# 定期実行は毎日 23:47 UTC(日本時間 8:47、アメリカ東部 18:47)。リポジトリ変数 AUTO_POST が true のときだけ動き、公開で投稿する。
+# 定期実行は cron-job.org から workflow_dispatch(scheduled=true)で起動する(README)。GitHub の定期実行は遅れるので使わない。
+# scheduled=true の起動は、リポジトリ変数 AUTO_POST が true のときだけ動き、公開で投稿する。
 # 前の公開から MIN_HOURS(リポジトリ変数、なければ 20)時間たっていなければとばす。
 on:
-  schedule:
-    - cron: "47 23 * * *"
   workflow_dispatch:
     inputs:
+      scheduled:
+        description: "定期実行として扱う(cron-job.org 用。手動ではオフのまま)"
+        type: boolean
+        default: false
       episode:
         description: "回の番号(空なら次の回)"
         required: false
@@ -31,7 +34,7 @@ permissions:
 
 jobs:
   check:
-    if: ${{ github.event_name != 'schedule' || vars.AUTO_POST == 'true' }}
+    if: ${{ github.event.inputs.scheduled != 'true' || vars.AUTO_POST == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -42,11 +45,12 @@ jobs:
       - id: next
         env:
           EPISODE: ${{ inputs.episode }}
+          SCHEDULED: ${{ github.event.inputs.scheduled }}
           MIN_HOURS: ${{ vars.MIN_HOURS }}
         run: |
           if [ -n "$EPISODE" ]; then
             { echo "skip=false"; echo "episode=$EPISODE"; } >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event_name }}" = "schedule" ]; then
+          elif [ "$SCHEDULED" = "true" ]; then
             python3 next_episode.py --scheduled
           else
             python3 next_episode.py
@@ -122,7 +126,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
-          PRIVACY: ${{ github.event_name == 'schedule' && 'public' || inputs.privacy }}
+          PRIVACY: ${{ github.event.inputs.scheduled == 'true' && 'public' || inputs.privacy }}
         run: python youtube_upload.py --dir out --privacy "$PRIVACY"
       - name: Commit upload history
         run: |

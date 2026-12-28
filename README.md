@@ -60,7 +60,7 @@ python3 make_video.py 1
 
 - 題名は「How to pronounce ○○」。○○は、顔文字の回なら最初の顔文字、記号の回なら最初の16文字(`<` `>` は外す)。
 - 説明欄に、読ませた文字の全文と、animalese.js のクレジットを入れる。カテゴリはエンターテイメント。
-- `.github/workflows/post.yml` が毎日 23:47 UTC(日本時間 8:47)に動く。リポジトリ変数 `AUTO_POST` が `true` のときだけ。
+- 1日1本。cron-job.org が毎日 `post.yml` を `scheduled=true` で起動する(下の手順5)。リポジトリ変数 `AUTO_POST` が `true` のときだけ動く。
   前の公開から `MIN_HOURS`(なければ 20)時間たっていなければとばす。
 - 回の番号は、公開した回の数 + 1(`next_episode.py`、`upload_history.json`)。
 - 失敗すると Issue(post-failure、token-invalid)が開く。
@@ -101,3 +101,13 @@ python3 get_youtube_refresh_token.py client_secret_xxx.json
 ### 4. 試す
 
 Actions → post → Run workflow で、privacy を private にして1本上げる。うまくいったら `AUTO_POST` を `true` にする。
+
+### 5. 定期投稿(cron-job.org)
+
+- GitHub の定期実行(schedule)は遅れることがあるので、cron-job.org から workflow_dispatch で起動する。
+- 起動の中身: `POST https://api.github.com/repos/2000Re/glyph-babble/actions/workflows/post.yml/dispatches`、
+  本文は `{"ref":"branch","inputs":{"scheduled":"true"}}`(このリポジトリの既定のブランチは `branch`)。
+- ヘッダー: `Authorization: Bearer <トークン>`、`Accept: application/vnd.github+json`。
+  トークンは、このリポジトリの Actions だけを動かせる GitHub のトークン(Fine-grained、Actions: Read and write)。
+- おすすめの時刻: 毎日 日本時間 8:47(アメリカ東部の夕方 18:47)。動画づくりと投稿で10分ほどかかる。
+- `AUTO_POST` が `true` のときだけ動き、公開で投稿する。失敗した日は、次の日の起動でやり直す。
