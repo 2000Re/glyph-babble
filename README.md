@@ -1,4 +1,4 @@
-# glyph-babble
+# glyph-babble (YouTube: Can You Say This?)
 
 顔文字や意味のない記号の羅列を、ことばにならない声で無理やり読ませる Shorts を作るためのリポジトリ。海外向け。
 
