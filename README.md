@@ -58,7 +58,7 @@ python3 make_video.py 1
 
 ## 投稿
 
-- 題名は「How to pronounce ○○」。○○は、顔文字の回なら最初の顔文字、記号の回なら最初の16文字(`<` `>` は外す)。
+- 題名は8つのパターン(`make_video.py` の `TITLES`。「How to pronounce ○○」「How do you say ○○?」など)を回の番号で順に使う。○○は、顔文字の回なら最初の顔文字、記号の回なら最初の16文字(`<` `>` は外す)。
 - 説明欄に、読ませた文字の全文と、animalese.js のクレジットを入れる。カテゴリはエンターテイメント。
 - cron-job.org が毎日(1日数回) `post.yml` を `scheduled=true` で起動する(下の手順5)。リポジトリ変数 `AUTO_POST` が `true` のときだけ動く。
   前の投稿から `MIN_HOURS`(なければ 20)時間たっていなければとばす。

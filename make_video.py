@@ -28,15 +28,31 @@ def build(n):
 
 CREDIT = "Voice (animal, robot): animalese.js by Josh Simmons, CC BY 4.0 https://github.com/Acedio/animalese.js"
 
-def meta(ep, video):
-    """投稿用の題名「How to pronounce ○○」と説明。○○は顔文字の回なら最初の顔文字、記号の回なら最初の16文字。
-    題名に使えない < > は外し、100文字以内にする。"""
+# 題名のパターン。回の番号で順に回す(8 種類。声は 5 種類なので、40 回で声と題名のすべての組み合わせが出る)。
+# {x} は読ませた文字(顔文字の回なら最初の顔文字、記号の回なら最初の16文字)、{v} は声の言い方。
+TITLES = [
+    "How to pronounce {x}",
+    "How do you say {x}?",
+    "TTS tries to read {x}",
+    "Can you pronounce {x}?",
+    "{x} read out loud by {v}",
+    "What does {x} sound like?",
+    "I made TTS say {x}",
+    "{x}, but it's read by {v}",
+]
+VOICE_WORDS = {"animal": "an animal", "beep": "beeps", "glitch": "a glitchy voice", "robot": "a robot", "8bit": "an 8-bit voice"}
+
+def title_for(ep):
     head = ep["text"].split(" ")[0] if ep["kind"] == "kaomoji" else ep["text"][:16]
     head = head.replace("<", "").replace(">", "").strip()
-    title = f"How to pronounce {head}"[:100]
+    t = TITLES[(ep["n"] - 1) % len(TITLES)].format(x=head, v=VOICE_WORDS[ep["voice"]])
+    return t[:100]
+
+def meta(ep, video):
+    """投稿用の題名(TITLES を回の番号で順に)と説明。題名に使えない < > は外し、100文字以内にする。"""
     desc = "\n".join(["How to pronounce this:", "", ep["text"].replace("<", "").replace(">", ""), "",
                       CREDIT, "", "#shorts"])
-    return {"id": f"ep-{ep['n']}", "n": ep["n"], "title": title, "description": desc,
+    return {"id": f"ep-{ep['n']}", "n": ep["n"], "title": title_for(ep), "description": desc,
             "tags": ["kaomoji", "tts", "glitch", "symbols", "shorts"], "video": video, "short": True}
 
 if __name__ == "__main__":
