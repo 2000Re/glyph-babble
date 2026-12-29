@@ -60,9 +60,9 @@ python3 make_video.py 1
 
 - 題名は「How to pronounce ○○」。○○は、顔文字の回なら最初の顔文字、記号の回なら最初の16文字(`<` `>` は外す)。
 - 説明欄に、読ませた文字の全文と、animalese.js のクレジットを入れる。カテゴリはエンターテイメント。
-- 1日1本。cron-job.org が毎日 `post.yml` を `scheduled=true` で起動する(下の手順5)。リポジトリ変数 `AUTO_POST` が `true` のときだけ動く。
-  前の公開から `MIN_HOURS`(なければ 20)時間たっていなければとばす。
-- 回の番号は、公開した回の数 + 1(`next_episode.py`、`upload_history.json`)。
+- cron-job.org が毎日(1日数回) `post.yml` を `scheduled=true` で起動する(下の手順5)。リポジトリ変数 `AUTO_POST` が `true` のときだけ動く。
+  前の投稿から `MIN_HOURS`(なければ 20)時間たっていなければとばす。
+- 回の番号は、上げた回(非公開も含む)のいちばん大きい番号 + 1(`next_episode.py`、`upload_history.json`)。
 - 失敗すると Issue(post-failure、token-invalid)が開く。
 - 作る前に、使う記号がすべて黒く出るかを Actions の上でも確かめる(1つでも外れたら止まる)。
 

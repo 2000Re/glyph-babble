@@ -3,7 +3,7 @@ name: post
 # 1回分の Shorts を作って YouTube に投稿する(make_video.py で作り、youtube_upload.py で上げる)。
 # 定期実行は cron-job.org から workflow_dispatch(scheduled=true)で起動する(README)。GitHub の定期実行は遅れるので使わない。
 # scheduled=true の起動は、リポジトリ変数 AUTO_POST が true のときだけ動き、公開で投稿する。
-# 前の公開から MIN_HOURS(リポジトリ変数、なければ 20)時間たっていなければとばす。
+# 前の投稿から MIN_HOURS(リポジトリ変数、なければ 20)時間たっていなければとばす。
 on:
   workflow_dispatch:
     inputs:
