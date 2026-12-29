@@ -1,0 +1,9 @@
+How do you pronounce ʕ⊙ᴥ⊙ʔ? What about ⩂∃⨯⇙┻━┻?
+
+Every day, Glyph Babble makes a voice try to read something that was never meant to be read out loud: kaomoji, strings of random symbols, and other unpronounceable text.
+
+Each Short uses one of five voices: an animal-like babble, beeps, glitch noise, a robot, and 8-bit chiptune. Each symbol is given its own sound, so the same glyph keeps the same voice character from video to video.
+
+New Short every day.
+
+Voice (animal, robot): animalese.js by Josh Simmons, CC BY 4.0 https://github.com/Acedio/animalese.js
