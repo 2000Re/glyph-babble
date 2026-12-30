@@ -55,8 +55,9 @@ def title_for(ep):
 
 def meta(ep, video):
     """投稿用の題名(TITLES を回の番号で順に)と説明。題名に使えない < > は外し、100文字以内にする。"""
+    # 回の番号は題名には入れず、説明欄に「Episode 9」の形で入れる(「#9」はハッシュタグになってしまうので使わない)
     desc = "\n".join(["How to pronounce this:", "", ep["text"].replace("<", "").replace(">", ""), "",
-                      CREDIT, "", "#shorts"])
+                      f"Episode {ep['n']}", "", CREDIT, "", "#shorts"])
     return {"id": f"ep-{ep['n']}", "n": ep["n"], "title": title_for(ep), "description": desc,
             "tags": ["kaomoji", "tts", "glitch", "symbols", "shorts"], "video": video, "thumbnail": "thumb.jpg", "short": True}
 

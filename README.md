@@ -59,7 +59,7 @@ python3 make_video.py 1
 ## 投稿
 
 - 題名は8つのパターン(`make_video.py` の `TITLES`。「How to pronounce ○○」「How do you say ○○?」など)を回の番号で順に使う。○○は、顔文字の回なら最初の顔文字、記号の回なら最初の16文字(`<` `>` は外す)。
-- 説明欄に、読ませた文字の全文と、animalese.js のクレジットを入れる。カテゴリはエンターテイメント。
+- 説明欄に、読ませた文字の全文、回の番号(「Episode 9」の形。題名には入れない)、animalese.js のクレジットを入れる。カテゴリはエンターテイメント。
 - サムネイル(縦 1080×1920)は `render/thumb.js` が作る。「Can you say this?」と、題名に入れた文字を大きく。動画の処理が終わってから API で設定する。
 - cron-job.org が毎日(1日数回) `post.yml` を `scheduled=true` で起動する(下の手順5)。リポジトリ変数 `AUTO_POST` が `true` のときだけ動く。
   前の投稿から `MIN_HOURS`(なければ 20)時間たっていなければとばす。
