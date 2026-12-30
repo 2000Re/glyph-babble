@@ -1,4 +1,4 @@
-"""make_video.py の出力(out/meta.json と動画)を YouTube にアップロードし、upload_history.json に記録する。
+"""make_video.py の出力(out/meta.json・動画・サムネイル)を YouTube にアップロードし、upload_history.json に記録する。
 
 標準ライブラリだけで動く。必要な環境変数(GitHub Secrets): YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, YT_CHANNEL_ID
 YT_CHANNEL_ID は必須: トークンのチャンネルがこれ(このチャンネル)と違えば、アップロードせずに中止する(別チャンネルへの誤投稿防止)
@@ -143,8 +143,11 @@ def main():
     vid = res["id"]
     actual = res.get("status", {}).get("privacyStatus", a.privacy)
     print(f"uploaded: https://www.youtube.com/watch?v={vid} ({actual})")
-    # サムネイルは作らない(Shorts は動画の一場面が使われる)
-    thumb = False
+    # Shorts のサムネイルは、動画の処理が終わってから設定する
+    if meta.get("short") and not wait_processed(token, vid):
+        thumb = False
+    else:
+        thumb = set_thumbnail(token, vid, out / meta.get("thumbnail", "thumb.jpg"))
     if actual != a.privacy:
         print(f"警告: 公開設定 {a.privacy} を指定しましたが {actual} になりました(API プロジェクトが未審査の可能性)",
               file=sys.stderr)

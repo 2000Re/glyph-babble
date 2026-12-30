@@ -101,6 +101,7 @@ jobs:
           path: |
             out/meta.json
             out/*.mp4
+            out/thumb.jpg
           retention-days: 14
 
   upload:

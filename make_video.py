@@ -23,6 +23,7 @@ def build(n):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(wav), "-c:v", "copy",
                     "-c:a", "aac", "-b:a", "160k", "-shortest", str(mp4)], check=True)
     silent.unlink()
+    subprocess.run(["node", str(ROOT / "render/thumb.js"), head_of(ep), str(out / "thumb.jpg")], check=True)
     (out / "meta.json").write_text(json.dumps(meta(ep, mp4.name), ensure_ascii=False, indent=1))
     print(mp4, ep["voice"], ep["kind"], L)
 
@@ -42,9 +43,13 @@ TITLES = [
 ]
 VOICE_WORDS = {"animal": "an animal", "beep": "beeps", "glitch": "a glitchy voice", "robot": "a robot", "8bit": "an 8-bit voice"}
 
-def title_for(ep):
+def head_of(ep):
+    """題名とサムネイルに入れる文字。顔文字の回なら最初の顔文字、記号の回なら最初の16文字。"""
     head = ep["text"].split(" ")[0] if ep["kind"] == "kaomoji" else ep["text"][:16]
-    head = head.replace("<", "").replace(">", "").strip()
+    return head.replace("<", "").replace(">", "").strip()
+
+def title_for(ep):
+    head = head_of(ep)
     t = TITLES[(ep["n"] - 1) % len(TITLES)].format(x=head, v=VOICE_WORDS[ep["voice"]])
     return t[:100]
 
@@ -53,7 +58,7 @@ def meta(ep, video):
     desc = "\n".join(["How to pronounce this:", "", ep["text"].replace("<", "").replace(">", ""), "",
                       CREDIT, "", "#shorts"])
     return {"id": f"ep-{ep['n']}", "n": ep["n"], "title": title_for(ep), "description": desc,
-            "tags": ["kaomoji", "tts", "glitch", "symbols", "shorts"], "video": video, "short": True}
+            "tags": ["kaomoji", "tts", "glitch", "symbols", "shorts"], "video": video, "thumbnail": "thumb.jpg", "short": True}
 
 if __name__ == "__main__":
     build(int(sys.argv[1]))
