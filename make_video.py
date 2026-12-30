@@ -23,7 +23,7 @@ def build(n):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(wav), "-c:v", "copy",
                     "-c:a", "aac", "-b:a", "160k", "-shortest", str(mp4)], check=True)
     silent.unlink()
-    subprocess.run(["node", str(ROOT / "render/thumb.js"), head_of(ep), str(out / "thumb.jpg")], check=True)
+    subprocess.run(["node", str(ROOT / "render/thumb.js"), head_of(ep), str(out / "thumb.jpg"), ep["kind"]], check=True)
     (out / "meta.json").write_text(json.dumps(meta(ep, mp4.name), ensure_ascii=False, indent=1))
     print(mp4, ep["voice"], ep["kind"], L)
 

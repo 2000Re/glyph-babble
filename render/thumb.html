@@ -7,6 +7,9 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fff;co
 <script>
 // サムネイル: 題名に入れた文字(顔文字1つ、または記号16文字)を大きく。
 function setData(d){const k=document.getElementById("k");
- for(const w of d.head.split(" ")){const s=document.createElement("span");s.textContent=w;k.appendChild(s);k.appendChild(document.createTextNode(" "));}
+ // 記号の回は、長いかたまりを5文字ずつに分けて折り返せるようにする(顔文字は1つの顔を分けない)
+ let words=d.head.split(" ");
+ if(d.kind==="symbols")words=words.flatMap(w=>{const c=[...w],o=[];for(let i=0;i<c.length;i+=5)o.push(c.slice(i,i+5).join(""));return o;});
+ for(const w of words){const s=document.createElement("span");s.textContent=w;k.appendChild(s);k.appendChild(document.createTextNode(" "));}
  let fs=260;k.style.fontSize=fs+"px";while((k.scrollHeight>900||k.scrollWidth>960)&&fs>40){fs-=6;k.style.fontSize=fs+"px";}}
 </script></body></html>
