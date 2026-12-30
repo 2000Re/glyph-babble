@@ -77,7 +77,9 @@ jobs:
                sudo timeout 240 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-dejavu-core; then
               exit 0
             fi
-            echo "インストールに失敗($i 回目)。30秒待ってやり直します"
+            echo "インストールに失敗($i 回目)。ミラーを archive.ubuntu.com に替え、30秒待ってやり直します"
+            # ふだんの Azure のミラーで止まることがあるので、2回目からは Ubuntu の本家のミラーを使う
+            sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|' /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true
             sleep 30
           done
           exit 1
