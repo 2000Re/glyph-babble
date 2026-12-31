@@ -1,0 +1,45 @@
+name: daily-check
+
+# 毎日1回、上げた回の再生数・高評価数・コメント数と登録者数を stats.json / stats.md に記録する(stats.py)。
+# 投稿そのものではないので、数時間遅れてもかまわない GitHub の schedule で動かす(19:23 UTC = 日本時間 4:23)。
+on:
+  schedule:
+    - cron: "23 19 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: daily-check
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install numpy==2.3.5
+      - name: Fetch view counts
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+        run: python stats.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.json stats.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Update stats"
+          for i in 1 2 3 4; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((2 ** i))
+          done
+          exit 1

@@ -7,7 +7,9 @@ from episode import episode
 from voices import VOICES, SR, to_wav
 
 ROOT = Path(__file__).parent
-LEAD, TAIL = 0.5, 0.6
+# ループしやすいように、前後の無音は短くする(最初の1コマから声が鳴り、最後から最初へすぐつながる)。
+# 最後に少しだけ間を残して、くり返しの区切りが耳でも分かるようにする。
+LEAD, TAIL = 0.05, 0.25
 
 def build(n):
     ep = episode(n); fn = dict(VOICES)[ep["voice"]]; K = ep["text"]
