@@ -1,5 +1,5 @@
 """n 回目の動画を作る。  python3 make_video.py 7  → out/7.mp4 と out/meta.json(題名・説明など、投稿用)
-黒い背景に白い文字だけ(Shorts の画面に重なる白い題名やボタンが読めるように)。声は1種類。鳴っている記号が1文字ずつ跳ねる。"""
+白い背景に黒い文字だけ。下の 560px だけ、Shorts の白い題名が読めるように少し暗くする。声は1種類。鳴っている記号が1文字ずつ跳ねる。"""
 import json, subprocess, sys
 from pathlib import Path
 import numpy as np
