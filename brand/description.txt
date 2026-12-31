@@ -6,6 +6,8 @@ Each Short uses one of five voices: an animal-like babble, beeps, glitch noise, 
 
 New Shorts every day.
 
+Want something read out loud? Leave it in the comments, and it may be read in a future Short.
+
 About this channel, privacy policy and terms: https://2000re.github.io/glyph-babble/
 
 Voice (animal, robot): animalese.js by Josh Simmons, CC BY 4.0 https://github.com/Acedio/animalese.js
