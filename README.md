@@ -120,7 +120,7 @@ Actions → post → Run workflow で、privacy を private にして1本上げ�
   本文は `{"ref":"branch","inputs":{"scheduled":"true"}}`(このリポジトリの既定のブランチは `branch`)。
 - ヘッダー: `Authorization: Bearer <トークン>`、`Accept: application/vnd.github+json`。
   トークンは、このリポジトリの Actions だけを動かせる GitHub のトークン(Fine-grained、Actions: Read and write)。
-- 1日12回: cron-job.org の `47 */2 * * *`(UTC、2時間おきの47分。日本時間では 1:47、3:47、…、23:47)で起動する。`MIN_HOURS` は `1.5`(投稿は起動の数分後に記録されるので、2 にすると次の起動がとばされる)。
+- 1日12回: cron-job.org の `47 */2 * * *`(ジョブの時刻は Asia/Tokyo。日本時間の 0:47、2:47、…、22:47)で起動する。`MIN_HOURS` は `1.5`(投稿は起動の数分後に記録されるので、2 にすると次の起動がとばされる)。
   はじめは1日6回(`47 */4 * * *`、`MIN_HOURS` は `3`)だった。動画づくりと投稿で3〜5分ほどかかる。
 - アップロードの API の上限は、ほかの操作とは別に1日100回(1回1ユニット、2026年6月から)なので、12回なら余裕がある(ほかの操作も1本あたり約53ユニットで、1日10,000ユニットのうち約640)。
 - `AUTO_POST` が `true` のときだけ動き、公開で投稿する。失敗した日は、次の日の起動でやり直す。
