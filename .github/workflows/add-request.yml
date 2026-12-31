@@ -1,0 +1,72 @@
+name: add-request
+
+# Actions の画面から、リクエスト(読ませる文字)を requests.json に足す。
+# 足す前に tools/add_request.py が、全部の文字が黒く出るかと長さを確かめる。だめなら足さずに失敗する(投稿は止まらない)。
+# 書くのは読ませる文字だけ(コメントの本文や書いた人の名前は入れない)。次の回でその文字を読む。
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "読ませる文字(600文字まで。読ませる文字だけを入れる)"
+        required: true
+        type: string
+      style:
+        description: "並べ方(auto: 空白のない13文字以上のかたまりがあれば symbols、なければ kaomoji)"
+        required: false
+        type: choice
+        default: auto
+        options: [auto, kaomoji, symbols]
+
+concurrency:
+  group: add-request
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  add:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install fonts (time limit and retries)
+        timeout-minutes: 10
+        run: |
+          for i in 1 2 3; do
+            if sudo timeout 240 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update && \
+               sudo timeout 240 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y --no-install-recommends fonts-noto-cjk fonts-dejavu-core; then
+              exit 0
+            fi
+            echo "インストールに失敗($i 回目)。ミラーを archive.ubuntu.com に替え、30秒待ってやり直します"
+            sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|' /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true
+            sleep 30
+          done
+          exit 1
+      - name: Install the browser for the check
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Check and add the request
+        env:
+          TEXT: ${{ inputs.text }}
+          STYLE: ${{ inputs.style }}
+        run: |
+          if [ "$STYLE" = auto ]; then python3 tools/add_request.py "$TEXT"; else python3 tools/add_request.py "$TEXT" --style "$STYLE"; fi
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add requests.json
+          git commit -m "Add request"
+          for i in 1 2 3 4; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((2 ** i))
+          done
+          exit 1

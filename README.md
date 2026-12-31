@@ -131,6 +131,8 @@ Actions → post → Run workflow で、privacy を private にして1本上げ�
 python3 tools/add_request.py "読ませる文字"
 ```
 
+GitHub からは、Actions の「add-request」を開いて「Run workflow」を押し、読ませる文字を入れる(同じ確認をしてから足し、コミットする)。
+
 - 全部の文字が黒く出るかを確かめ、カラー絵文字などがあれば足さない(Playwright が要る)。600 文字まで。
 - 並べ方は自動で決まる(空白のない13文字以上のかたまりがあれば記号の並べ方、なければ顔文字の並べ方)。`--style kaomoji` か `--style symbols` で決めることもできる。
 - `requests.json` に足して push すると、次の回(声はいつもの順番)でその文字を読む。古いものから1回1件。
