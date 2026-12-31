@@ -107,7 +107,7 @@ python3 get_youtube_refresh_token.py client_secret_xxx.json
 | Secret | `YT_REFRESH_TOKEN` | 手順2で出た値 |
 | Secret | `YT_CHANNEL_ID` | 手順2で出たチャンネル ID(違うチャンネルに上げないための確認) |
 | Variable | `AUTO_POST` | `true` で定期投稿を動かす |
-| Variable | `MIN_HOURS` | 前の投稿から何時間あけるか(なければ 20)。1日6回なら `3` |
+| Variable | `MIN_HOURS` | 前の投稿から何時間あけるか(なければ 20)。1日12回なら `1.5` |
 
 ### 4. 試す
 
@@ -120,8 +120,9 @@ Actions → post → Run workflow で、privacy を private にして1本上げ�
   本文は `{"ref":"branch","inputs":{"scheduled":"true"}}`(このリポジトリの既定のブランチは `branch`)。
 - ヘッダー: `Authorization: Bearer <トークン>`、`Accept: application/vnd.github+json`。
   トークンは、このリポジトリの Actions だけを動かせる GitHub のトークン(Fine-grained、Actions: Read and write)。
-- 1日6回: 日本時間 0:47、4:47、8:47、12:47、16:47、20:47(4時間おき)に起動する。`MIN_HOURS` は `3`。動画づくりと投稿で3〜5分ほどかかる。
-- アップロードの API の上限は、ほかの操作とは別に1日100回(1回1ユニット、2026年6月から)なので、6回なら余裕がある。
+- 1日12回: cron-job.org の `47 */2 * * *`(UTC、2時間おきの47分。日本時間では 1:47、3:47、…、23:47)で起動する。`MIN_HOURS` は `1.5`(投稿は起動の数分後に記録されるので、2 にすると次の起動がとばされる)。
+  はじめは1日6回(`47 */4 * * *`、`MIN_HOURS` は `3`)だった。動画づくりと投稿で3〜5分ほどかかる。
+- アップロードの API の上限は、ほかの操作とは別に1日100回(1回1ユニット、2026年6月から)なので、12回なら余裕がある(ほかの操作も1本あたり約53ユニットで、1日10,000ユニットのうち約640)。
 - `AUTO_POST` が `true` のときだけ動き、公開で投稿する。失敗した日は、次の日の起動でやり直す。
 
 ## リクエストの回
