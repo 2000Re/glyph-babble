@@ -65,6 +65,8 @@ python3 make_video.py 1
   前の投稿から `MIN_HOURS`(なければ 20)時間たっていなければとばす。
 - 回の番号は、上げた回(非公開も含む)のいちばん大きい番号 + 1(`next_episode.py`、`upload_history.json`)。
 - 失敗すると Issue(post-failure、token-invalid)が開く。
+- 起動そのものが来ないとき(cron-job.org が止まった、トークンが切れたなど)は、`watchdog.yml` が6時間おきに見て、
+  最後の投稿から12時間以上たっていれば Issue(post-stalled)を開く。投稿が再開すれば自動で閉じる。
 - 声の前後の無音は短く(前 0.05 秒、後ろ 0.25 秒)して、Shorts のくり返し再生で最後から最初へすぐつながるようにしている。
 
 ## 再生数の記録

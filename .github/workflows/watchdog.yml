@@ -1,0 +1,53 @@
+name: watchdog
+
+# 6時間おきに、投稿が止まっていないかを見る(watchdog.py)。最後の投稿から12時間以上たっていれば Issue(post-stalled)を開き、
+# 投稿が再開すれば次の確認で閉じる。投稿そのものではないので、遅れてもかまわない GitHub の schedule で動かす。
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the last upload
+        id: w
+        env:
+          AUTO_POST: ${{ vars.AUTO_POST }}
+        run: python3 watchdog.py
+      - name: Open or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          STALLED: ${{ steps.w.outputs.stalled }}
+          MESSAGE: ${{ steps.w.outputs.message }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          label=post-stalled
+          gh label create "$label" --color d73a4a --force >/dev/null
+          existing=$(gh issue list --label "$label" --state open --json number --jq '.[0].number')
+          if [ "$STALLED" = "true" ]; then
+            if [ -n "$existing" ]; then
+              gh issue comment "$existing" --body "まだ止まっています: $MESSAGE"$'\n\n'"$RUN_URL"
+            else
+              gh issue create --label "$label" --title "自動投稿が止まっています" --body "$MESSAGE
+
+          post ワークフローが起動されていない可能性があります。次を確認してください。
+          - cron-job.org のジョブが動いているか(履歴に HTTP 204 以外が出ていないか)
+          - cron-job.org のヘッダーに入れた GitHub のトークンの有効期限が切れていないか
+          - Actions の post に失敗(または post-failure / token-invalid の Issue)がないか
+
+          投稿が再開すると、この Issue は次の確認で自動で閉じます。
+
+          $RUN_URL"
+            fi
+          elif [ -n "$existing" ]; then
+            gh issue close "$existing" --comment "投稿が再開しました: $MESSAGE"
+          fi
