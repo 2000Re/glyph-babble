@@ -1,5 +1,5 @@
-"""顔文字の候補を部品の組み合わせで作り、kaomoji.json に 2000 個書く。
-部品(腕・輪郭・目・口・ほお・飾り)を決まった順に組み合わせ、決まった種で 2000 個を選ぶ。
+"""顔文字の候補を部品の組み合わせで作り、kaomoji.json に 6000 個書く(はじめは 2000 個。同じ種のまま続けて選ぶので、最初の 2000 個は変わらない)。
+部品(腕・輪郭・目・口・ほお・飾り)を決まった順に組み合わせ、決まった種で選ぶ。
 使う文字はあらかじめ tools/colorcheck.js で黒く出ると確かめたもの(parts_chars.json → parts_ok.json)。"""
 import itertools, json, random, sys
 ARMS = [("", ""), ("ヽ", "ﾉ"), ("٩", "۶"), ("＼", "／"), ("┐", "┌"), ("ᕦ", "ᕤ"), ("⊂", "つ"), ("ლ", "ლ"),
@@ -20,7 +20,7 @@ def all_chars():
         for a in grp: s |= set(a)
     return sorted(c for c in s if not c.isspace())
 
-def build(ok, n=2000, seed=2026):
+def build(ok, n=6000, seed=2026):
     rng = random.Random(seed); seen = set(); out = []
     while len(out) < n:
         al, ar = rng.choice(ARMS); fl, fr = rng.choice(FACE); el, er = rng.choice(EYES)

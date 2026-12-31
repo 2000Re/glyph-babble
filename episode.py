@@ -1,6 +1,6 @@
 """n 回目の動画の中身と声を決める。
 - 声: VOICES[(n-1) % 5](animal → beep → glitch → robot → 8bit → animal …)
-- 中身: 奇数回は顔文字(kaomoji.json の 2000 個から 1 回 6 個ずつ順に、空白でつなぐ)、
+- 中身: 奇数回は顔文字(kaomoji.json の 6000 個から 1 回 6 個ずつ順に、空白でつなぐ)、
   偶数回は記号の羅列(symbols.make、回の番号を種にする)
 - リクエストの回: requests.json で episode にこの回の番号が入っていれば、その文字を読む(kind "request")。
   まだ番号の入っていないリクエストは、次に作る回で古い順に使う(make_video.py が番号を入れ、投稿後にコミットする)。

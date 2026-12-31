@@ -8,7 +8,7 @@
   記号は、右のボタンと下の題名にかからない範囲(上から 260〜1260px、左 60px・右 170px あける)に収める。日本語、声の名前、カラー絵文字は画面に出さない。
 - 鳴っている記号が1文字ずつ跳ねる。
 - 1本に声は1種類だけ。回ごとに順番に回す: animal → beep → glitch → robot → 8bit → animal …
-- 奇数回は顔文字(`kaomoji.json` の 2000 個から 1 本 6 個ずつ順に。333 本で一回り)、偶数回は記号の羅列(`symbols.py`、回の番号を種にする)。
+- 奇数回は顔文字(`kaomoji.json` の 6000 個から 1 本 6 個ずつ順に。顔文字の回 1000 本で一回り)、偶数回は記号の羅列(`symbols.py`、回の番号を種にする)。
 
 ## 声
 
@@ -33,7 +33,7 @@ python3 tools/make_pool.py && node tools/colorcheck.js pool.json okchars.json
 
 ## 顔文字
 
-`kaomoji.json` の 2000 個は `tools/make_kaomoji.py` が部品(腕・輪郭・目・口・ほお・飾り)を組み合わせて作ったもの。
+`kaomoji.json` の 6000 個(はじめは 2000 個。足したときも最初の 2000 個は変わらない)は `tools/make_kaomoji.py` が部品(腕・輪郭・目・口・ほお・飾り)を組み合わせて作ったもの。
 部品の文字はすべて `tools/colorcheck.js` で黒く出ると確かめてある。部品を足したら、作り直す:
 
 ```bash
