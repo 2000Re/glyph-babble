@@ -5,8 +5,8 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fff;co
 .k span{display:inline-block}
 .lab{position:absolute;top:1520px;left:0;right:0;text-align:center;font-size:56px;letter-spacing:2px}
 .src{position:absolute;bottom:40px;left:40px;right:40px;text-align:center;font-size:22px;color:#999}
-/* Shorts の画面は、題名とチャンネル名を白い文字で下に重ねる。白い背景だと読めないので、下だけ少し暗くする */
-.shade{position:absolute;left:0;right:0;bottom:0;height:560px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55))}
+/* Shorts の画面は、題名とチャンネル名を白い文字で下に重ねる。白い背景だと読めないので、記号の範囲(〜1260px)より下を暗くする。チャンネル名の行(1300px あたり)からもう暗い */
+.shade{position:absolute;left:0;right:0;top:1265px;bottom:0;background:linear-gradient(rgba(0,0,0,0) 0px,rgba(0,0,0,.42) 90px,rgba(0,0,0,.5) 200px,rgba(0,0,0,.65) 100%)}
 </style></head><body>
 <div class="k" id="k"></div><div class="shade"></div>
 
