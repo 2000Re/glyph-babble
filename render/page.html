@@ -9,7 +9,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fff;co
 
 <script>let D,sp=[];const $=i=>document.getElementById(i);
 function setData(d){D=d;let w=null,n=0;
- for(const c of [...d.k]){n++;if(!w||c===" "||(d.kind==="symbols"&&n>12)){n=0;w=document.createElement("span");w.style.whiteSpace="nowrap";$("k").appendChild(w);}
+ for(const c of [...d.k]){n++;if(!w||c===" "||((d.style||d.kind)==="symbols"&&n>12)){n=0;w=document.createElement("span");w.style.whiteSpace="nowrap";$("k").appendChild(w);}
   const s=document.createElement("span");s.textContent=c===" "?"\u00a0":c;w.appendChild(s);sp.push(s);}
  let fs=180;const k=$("k");k.style.fontSize=fs+"px";while((k.scrollHeight>1100||k.scrollWidth>960)&&fs>30){fs-=4;k.style.fontSize=fs+"px";}}
 function render(t){let cur=null;D.segs.forEach(s=>{if(t>=s.a-0.3&&t<s.b+0.5)cur=s;});

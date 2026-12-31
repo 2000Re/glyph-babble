@@ -90,7 +90,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check that every symbol is drawn in black
         run: |
-          python3 -c "import json;json.dump(sorted(set(json.load(open('okchars.json'))+json.load(open('parts_ok.json')))),open('check.json','w'))"
+          python3 -c "import json;r=''.join(x['text'] for x in json.load(open('requests.json')) if x.get('episode') is None).replace(' ','');json.dump(sorted(set(json.load(open('okchars.json'))+json.load(open('parts_ok.json'))+list(r))),open('check.json','w'))"
           node tools/colorcheck.js check.json check_ok.json
           python3 -c "import json;a=json.load(open('check.json'));b=set(json.load(open('check_ok.json')));bad=[c for c in a if c not in b];print('黒く出ない文字:',bad);exit(1 if bad else 0)"
       - name: Make the video
@@ -104,6 +104,7 @@ jobs:
             out/meta.json
             out/*.mp4
             out/thumb.jpg
+            out/requests.json
           retention-days: 14
 
   upload:
@@ -137,6 +138,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           id=$(python -c 'import json;print(json.load(open("out/meta.json"))["id"])')
           git add upload_history.json
+          # リクエストの回なら、使ったリクエストに回の番号を入れたものも残す
+          if [ -f out/requests.json ]; then cp out/requests.json requests.json; git add requests.json; fi
           git commit -m "Upload $id"
           for i in 1 2 3 4; do
             git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0

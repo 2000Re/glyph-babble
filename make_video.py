@@ -3,7 +3,7 @@
 import json, subprocess, sys
 from pathlib import Path
 import numpy as np
-from episode import episode
+from episode import episode, requests
 from voices import VOICES, SR, to_wav
 
 ROOT = Path(__file__).parent
@@ -11,8 +11,16 @@ ROOT = Path(__file__).parent
 # 最後に少しだけ間を残して、くり返しの区切りが耳でも分かるようにする。
 LEAD, TAIL = 0.05, 0.25
 
-def build(n):
-    ep = episode(n); fn = dict(VOICES)[ep["voice"]]; K = ep["text"]
+def build(n, use_request=True):
+    """use_request: まだ番号のないリクエストがあれば、この回で使う(out/requests.json に番号を入れたものを書く)。"""
+    reqs = requests()
+    if use_request and not any(r.get("episode") == n for r in reqs):
+        pending = [r for r in reqs if r.get("episode") is None]
+        if pending:
+            pending[0]["episode"] = n
+            (ROOT / "out").mkdir(exist_ok=True)
+            (ROOT / "out" / "requests.json").write_text(json.dumps(reqs, ensure_ascii=False, indent=1) + "\n")
+    ep = episode(n, reqs); fn = dict(VOICES)[ep["voice"]]; K = ep["text"]
     x = fn(K); x = x / max(1e-6, np.abs(x).max()) * 0.8
     L = round(LEAD + len(x) / SR + TAIL, 2)
     a = np.zeros(int(L * SR)); a[int(LEAD * SR):int(LEAD * SR) + len(x)] = x
@@ -25,7 +33,7 @@ def build(n):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(wav), "-c:v", "copy",
                     "-c:a", "aac", "-b:a", "160k", "-shortest", str(mp4)], check=True)
     silent.unlink()
-    subprocess.run(["node", str(ROOT / "render/thumb.js"), head_of(ep), str(out / "thumb.jpg"), ep["kind"]], check=True)
+    subprocess.run(["node", str(ROOT / "render/thumb.js"), head_of(ep), str(out / "thumb.jpg"), style(ep)], check=True)
     (out / "meta.json").write_text(json.dumps(meta(ep, mp4.name), ensure_ascii=False, indent=1))
     print(mp4, ep["voice"], ep["kind"], L)
 
@@ -45,9 +53,13 @@ TITLES = [
 ]
 VOICE_WORDS = {"animal": "an animal", "beep": "beeps", "glitch": "a glitchy voice", "robot": "a robot", "8bit": "an 8-bit voice"}
 
+def style(ep):
+    """画面の並べ方。リクエストの回は requests.json の style(kaomoji か symbols)。"""
+    return ep.get("style", ep["kind"])
+
 def head_of(ep):
     """題名とサムネイルに入れる文字。顔文字の回なら最初の顔文字、記号の回なら最初の16文字。"""
-    head = ep["text"].split(" ")[0] if ep["kind"] == "kaomoji" else ep["text"][:16]
+    head = ep["text"].split(" ")[0] if style(ep) == "kaomoji" else ep["text"][:16]
     return head.replace("<", "").replace(">", "").strip()
 
 def title_for(ep):
@@ -58,8 +70,10 @@ def title_for(ep):
 def meta(ep, video):
     """投稿用の題名(TITLES を回の番号で順に)と説明。題名に使えない < > は外し、100文字以内にする。"""
     # 回の番号は題名には入れず、説明欄に「Episode 9」の形で入れる(「#9」はハッシュタグになってしまうので使わない)
-    desc = "\n".join(["How to pronounce this:", "", ep["text"].replace("<", "").replace(">", ""), "",
-                      f"Episode {ep['n']}", "", CREDIT, "", "#shorts"])
+    lines = ["How to pronounce this:", "", ep["text"].replace("<", "").replace(">", ""), ""]
+    if ep["kind"] == "request":
+        lines += ["Requested in the comments. Thank you!", ""]
+    desc = "\n".join(lines + [f"Episode {ep['n']}", "", CREDIT, "", "#shorts"])
     return {"id": f"ep-{ep['n']}", "n": ep["n"], "title": title_for(ep), "description": desc,
             "tags": ["kaomoji", "tts", "glitch", "symbols", "shorts"], "video": video, "thumbnail": "thumb.jpg", "short": True}
 
