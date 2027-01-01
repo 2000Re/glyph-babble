@@ -1,0 +1,26 @@
+name: audit
+
+# 上げた動画の今の題名と説明欄に、使わないことにした文字(excluded.json と emoji_like.json)が残っていないかを調べる。
+# 手で動かす。結果はログにだけ出る(回と文字だけ。本文は出さない)。残っていれば失敗になる。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check titles and descriptions
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+        run: python3 tools/audit_text.py
