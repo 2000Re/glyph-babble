@@ -2,7 +2,10 @@
 黒く出ると確かめた記号。カラー絵文字になるもの・表示できないものは入っていない)からだけ選ぶ。"""
 import json, random
 from pathlib import Path
-POOL = json.loads((Path(__file__).parent / "okchars.json").read_text())
+HERE = Path(__file__).parent
+# excluded.json(宗教・国・政治の記号)は、okchars.json に残っていても使わない
+EXCLUDED = set(json.loads((HERE / "excluded.json").read_text())["chars"])
+POOL = [c for c in json.loads((HERE / "okchars.json").read_text()) if c not in EXCLUDED]
 
 def make(n, seed):
     rng = random.Random(seed); s = ""

@@ -2,6 +2,7 @@
 
 - 書くのは読ませる文字だけ(コメントの本文や書いた人の名前は書かない)。
 - 600 文字まで(1文字 0.075 秒なので、45 秒ほど)。
+- excluded.json の記号(宗教・国・政治の記号)があれば足さない。
 - 全部の文字が黒く出るかを tools/colorcheck.js で確かめ、出ない文字(カラー絵文字・表示できない文字)があれば足さない。
 - style を省くと、空白のない 13 文字以上のかたまりがあれば symbols(折り返す)、なければ kaomoji(1つの顔を分けない)。
 - 足したリクエストは、次に作る回で古い順に使われる(声はいつもの順番のまま)。
@@ -22,6 +23,9 @@ def main():
     if not text or len(text) > MAX_LEN:
         sys.exit(f"文字数は 1〜{MAX_LEN} にしてください(今 {len(text)})")
     chars = sorted(set(text.replace(" ", "")))
+    excluded = set(json.loads((ROOT / "excluded.json").read_text())["chars"])
+    if set(chars) & excluded:
+        sys.exit(f"宗教・国・政治の記号があるので足しません: {' '.join(c for c in chars if c in excluded)}")
     with tempfile.TemporaryDirectory() as d:
         src, ok = Path(d) / "c.json", Path(d) / "ok.json"
         src.write_text(json.dumps(chars, ensure_ascii=False))
