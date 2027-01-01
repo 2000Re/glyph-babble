@@ -83,7 +83,9 @@ def meta(ep, video):
     lines = ["How to pronounce this:", "", ep["text"].replace("<", "").replace(">", ""), ""]
     if ep["kind"] == "request":
         lines += ["Requested in the comments. Thank you!", ""]
-    desc = "\n".join(lines + [f"Episode {ep['n']}", "", CREDIT, "", "#shorts"])
+    # ハッシュタグは少なめに(最初のものは題名の上に出ることがある)。顔文字の回だけ #kaomoji を足す
+    tags = "#tts #kaomoji #shorts" if style(ep) == "kaomoji" else "#tts #shorts"
+    desc = "\n".join(lines + [f"Episode {ep['n']}", "", CREDIT, "", tags])
     return {"id": f"ep-{ep['n']}", "n": ep["n"], "title": title_for(ep), "description": desc,
             "tags": ["kaomoji", "tts", "glitch", "symbols", "shorts"], "video": video, "thumbnail": "thumb.jpg", "short": True}
 

@@ -97,6 +97,9 @@ jobs:
         env:
           EPISODE: ${{ needs.check.outputs.episode }}
         run: python make_video.py "$EPISODE"
+      - name: Check the title and description
+        # 宗教・国・政治などの記号や、絵文字にもなる文字が1文字でもあれば、上げずに止める(Issue で知らせる)
+        run: python3 tools/check_meta.py out/meta.json
       - uses: actions/upload-artifact@v4
         with:
           name: video
