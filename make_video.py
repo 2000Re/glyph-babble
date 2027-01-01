@@ -57,13 +57,23 @@ def style(ep):
     """画面の並べ方。リクエストの回は requests.json の style(kaomoji か symbols)。"""
     return ep.get("style", ep["kind"])
 
-def head_of(ep):
-    """題名とサムネイルに入れる文字。顔文字の回なら最初の顔文字、記号の回なら最初の16文字。"""
-    head = ep["text"].split(" ")[0] if style(ep) == "kaomoji" else ep["text"][:16]
+# 絵文字としても表示してよい文字(☯ ⚧ ♣ など)。iPhone などは題名の中でカラーの絵文字で出すので、題名には入れない。
+# 動画とサムネイルは自分で黒く描くので、そのまま使う。Python の emoji 2.16.0 の EMOJI_DATA から、1文字のもの
+# (数字・#・* をのぞく)を取り出して作った。
+EMOJI_LIKE = set(json.loads((ROOT / "emoji_like.json").read_text()))
+
+def head_of(ep, for_title=False):
+    """題名とサムネイルに入れる文字。顔文字の回なら最初の顔文字、記号の回なら最初の16文字。
+    for_title のときは、絵文字にもなる文字を先にはずす(記号の回は、はずしたあとの最初の16文字)。"""
+    text = ep["text"]
+    if for_title:
+        text = "".join(c for c in text if c not in EMOJI_LIKE and c not in "\ufe0e\ufe0f")
+        text = " ".join(text.split(" ")) if style(ep) != "kaomoji" else " ".join(w for w in text.split(" ") if w)
+    head = text.split(" ")[0] if style(ep) == "kaomoji" else text[:16]
     return head.replace("<", "").replace(">", "").strip()
 
 def title_for(ep):
-    head = head_of(ep)
+    head = head_of(ep, for_title=True)
     t = TITLES[(ep["n"] - 1) % len(TITLES)].format(x=head, v=VOICE_WORDS[ep["voice"]])
     return t[:100]
 
