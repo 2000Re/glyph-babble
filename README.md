@@ -78,6 +78,11 @@ python3 make_video.py 1
   最後の投稿から12時間以上たっていれば Issue(post-stalled)を開く。投稿が再開すれば自動で閉じる。
 - 声の前後の無音は短く(前 0.05 秒、後ろ 0.25 秒)して、Shorts のくり返し再生で最後から最初へすぐつながるようにしている。
 
+## 声ごとの再生リスト
+
+`playlists.yml`(手で動かす)が `tools/playlists.py` で、声ごとの再生リスト(Animal Voice、Beep Voice、Glitch Voice、
+Robot Voice、8-bit Voice)を作り、上げた回を入れる。ID は `playlists.json`。新しい回は `youtube_upload.py` が上げたときに入れる(1本 50 ユニット)。
+
 ## 再生数の記録
 
 `daily-check.yml` が毎日 19:23 UTC(日本時間 4:23)に `stats.py` を動かし、`stats.json` と `stats.md` に書く。
@@ -92,6 +97,10 @@ python3 make_video.py 1
 新しいチャンネル(ブランドアカウント)を作る。
 
 ### 2. リフレッシュトークン(ローカルPCで一度だけ)
+
+トークンの権限は `youtube.upload`(上げる)、`youtube.readonly`(チャンネルの確認・再生数)、`youtube`(声ごとの再生リストを作り、
+上げた回を入れる)。`youtube` は 2027年1月に足した。足す前に取ったトークンでは再生リストに入れられない(上げるのは続く)。
+Google Cloud の OAuth 同意画面の「データアクセス」にも、同じ3つを入れておく。
 
 Google Cloud の OAuth クライアントは、地図で見る日本の地震(jishin-chizu)と同じものを使える。
 そのときダウンロードした `client_secret_xxx.json` を使う。

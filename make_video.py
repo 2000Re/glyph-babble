@@ -87,7 +87,8 @@ def meta(ep, video):
     tags = "#tts #kaomoji #shorts" if style(ep) == "kaomoji" else "#tts #shorts"
     desc = "\n".join(lines + [f"Episode {ep['n']}", "", CREDIT, "", tags])
     return {"id": f"ep-{ep['n']}", "n": ep["n"], "title": title_for(ep), "description": desc,
-            "tags": ["kaomoji", "tts", "glitch", "symbols", "shorts"], "video": video, "thumbnail": "thumb.jpg", "short": True}
+            "tags": ["kaomoji", "tts", "glitch", "symbols", "shorts"], "video": video, "thumbnail": "thumb.jpg", "short": True,
+            "voice": ep["voice"]}
 
 if __name__ == "__main__":
     build(int(sys.argv[1]))

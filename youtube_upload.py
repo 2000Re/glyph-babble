@@ -125,6 +125,25 @@ def set_thumbnail(token, vid, path):
         return False
 
 
+PLAYLIST_ITEMS_URL = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet"
+PLAYLISTS = Path(__file__).parent / "playlists.json"
+
+
+def add_to_playlist(token, playlist_id, vid):
+    """動画を再生リストに入れる(50 ユニット)。権限が足りないなどで失敗したら、警告だけ出す。"""
+    body = json.dumps({"snippet": {"playlistId": playlist_id,
+                                   "resourceId": {"kind": "youtube#video", "videoId": vid}}}).encode()
+    try:
+        request(PLAYLIST_ITEMS_URL, data=body, method="POST",
+                headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+        print("playlist ok")
+        return True
+    except urllib.error.HTTPError as e:
+        print(f"警告: 再生リストに入れられませんでした (HTTP {e.code})。トークンに youtube の権限があるか確かめてください。"
+              f" {e.read().decode(errors='replace')[:300]}", file=sys.stderr)
+        return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default="out")
@@ -148,12 +167,15 @@ def main():
         thumb = False
     else:
         thumb = set_thumbnail(token, vid, out / meta.get("thumbnail", "thumb.jpg"))
+    # 声ごとの再生リスト(playlists.json。tools/playlists.py が作る)に入れる
+    lists = json.loads(PLAYLISTS.read_text()) if PLAYLISTS.exists() else {}
+    playlist = add_to_playlist(token, lists[meta["voice"]], vid) if meta.get("voice") in lists else False
     if actual != a.privacy:
         print(f"警告: 公開設定 {a.privacy} を指定しましたが {actual} になりました(API プロジェクトが未審査の可能性)",
               file=sys.stderr)
     set_output("video_id", vid)
     history.append({"id": meta["id"], "title": meta["title"], "video_id": vid, "privacy": actual,
-                    "thumbnail": thumb, "uploaded_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+                    "thumbnail": thumb, "playlist": playlist, "uploaded_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     hp.write_text(json.dumps(history, ensure_ascii=False, indent=1) + "\n")
 
 

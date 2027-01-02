@@ -23,6 +23,7 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",  # 投稿先チャンネルの確認
+    "https://www.googleapis.com/auth/youtube",  # 声ごとの再生リストを作り、上げた回を入れる(tools/playlists.py、youtube_upload.py)
 ]
 
 
