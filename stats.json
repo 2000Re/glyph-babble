@@ -7,8 +7,8 @@
   "kind": "kaomoji",
   "title_pattern": 1,
   "latest": {
-   "at": "2027-01-01T00:49:31+00:00",
-   "views": 1234,
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 1283,
    "likes": 7,
    "comments": 4,
    "privacy": "public"
@@ -18,6 +18,13 @@
    "views": 1037,
    "likes": 7,
    "comments": 3,
+   "privacy": "public"
+  },
+  "day3": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 1283,
+   "likes": 7,
+   "comments": 4,
    "privacy": "public"
   }
  },
@@ -29,10 +36,10 @@
   "kind": "symbols",
   "title_pattern": 2,
   "latest": {
-   "at": "2027-01-01T00:49:31+00:00",
-   "views": 1538,
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 1600,
    "likes": 5,
-   "comments": 18,
+   "comments": 19,
    "privacy": "public"
   },
   "day1": {
@@ -40,6 +47,13 @@
    "views": 1444,
    "likes": 5,
    "comments": 18,
+   "privacy": "public"
+  },
+  "day3": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 1600,
+   "likes": 5,
+   "comments": 19,
    "privacy": "public"
   }
  },
@@ -51,8 +65,8 @@
   "kind": "kaomoji",
   "title_pattern": 3,
   "latest": {
-   "at": "2027-01-01T00:49:31+00:00",
-   "views": 169,
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 199,
    "likes": 3,
    "comments": 2,
    "privacy": "public"
@@ -62,6 +76,13 @@
    "views": 104,
    "likes": 2,
    "comments": 1,
+   "privacy": "public"
+  },
+  "day3": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 199,
+   "likes": 3,
+   "comments": 2,
    "privacy": "public"
   }
  },
@@ -73,8 +94,8 @@
   "kind": "symbols",
   "title_pattern": 4,
   "latest": {
-   "at": "2027-01-01T00:49:31+00:00",
-   "views": 675,
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 719,
    "likes": 1,
    "comments": 2,
    "privacy": "public"
@@ -84,6 +105,13 @@
    "views": 63,
    "likes": 0,
    "comments": 0,
+   "privacy": "public"
+  },
+  "day3": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 719,
+   "likes": 1,
+   "comments": 2,
    "privacy": "public"
   }
  },
@@ -95,8 +123,8 @@
   "kind": "kaomoji",
   "title_pattern": 5,
   "latest": {
-   "at": "2027-01-01T00:49:31+00:00",
-   "views": 1110,
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 1156,
    "likes": 9,
    "comments": 12,
    "privacy": "public"
@@ -117,8 +145,8 @@
   "kind": "symbols",
   "title_pattern": 6,
   "latest": {
-   "at": "2027-01-01T00:49:31+00:00",
-   "views": 1289,
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 1383,
    "likes": 11,
    "comments": 7,
    "privacy": "public"
@@ -139,8 +167,8 @@
   "kind": "kaomoji",
   "title_pattern": 7,
   "latest": {
-   "at": "2027-01-01T00:49:31+00:00",
-   "views": 1092,
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 1187,
    "likes": 8,
    "comments": 11,
    "privacy": "public"
@@ -161,8 +189,8 @@
   "kind": "symbols",
   "title_pattern": 8,
   "latest": {
-   "at": "2027-01-01T00:49:31+00:00",
-   "views": 1309,
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 1423,
    "likes": 10,
    "comments": 10,
    "privacy": "public"
@@ -183,9 +211,9 @@
   "kind": "kaomoji",
   "title_pattern": 1,
   "latest": {
-   "at": "2027-01-01T00:49:31+00:00",
-   "views": 1016,
-   "likes": 2,
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 1100,
+   "likes": 3,
    "comments": 7,
    "privacy": "public"
   },
@@ -198,10 +226,10 @@
   }
  },
  "_channel": {
-  "at": "2027-01-01T00:49:31+00:00",
-  "subscribers": 6,
-  "views": 8639,
-  "videos": 17
+  "at": "2027-01-02T00:49:42+00:00",
+  "subscribers": 24,
+  "views": 17602,
+  "videos": 28
  },
  "ep-10": {
   "video_id": "Z4ssml6ufhM",
@@ -211,8 +239,15 @@
   "kind": "symbols",
   "title_pattern": 2,
   "latest": {
-   "at": "2027-01-01T00:49:31+00:00",
-   "views": 1093,
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 1214,
+   "likes": 4,
+   "comments": 5,
+   "privacy": "public"
+  },
+  "day1": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 1214,
    "likes": 4,
    "comments": 5,
    "privacy": "public"
@@ -226,8 +261,15 @@
   "kind": "kaomoji",
   "title_pattern": 3,
   "latest": {
-   "at": "2027-01-01T00:49:31+00:00",
-   "views": 338,
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 393,
+   "likes": 1,
+   "comments": 0,
+   "privacy": "public"
+  },
+  "day1": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 393,
    "likes": 1,
    "comments": 0,
    "privacy": "public"
@@ -241,9 +283,16 @@
   "kind": "symbols",
   "title_pattern": 4,
   "latest": {
-   "at": "2027-01-01T00:49:31+00:00",
-   "views": 1078,
-   "likes": 4,
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 1186,
+   "likes": 5,
+   "comments": 7,
+   "privacy": "public"
+  },
+  "day1": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 1186,
+   "likes": 5,
    "comments": 7,
    "privacy": "public"
   }
@@ -256,8 +305,15 @@
   "kind": "kaomoji",
   "title_pattern": 5,
   "latest": {
-   "at": "2027-01-01T00:49:31+00:00",
-   "views": 816,
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 906,
+   "likes": 4,
+   "comments": 3,
+   "privacy": "public"
+  },
+  "day1": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 906,
    "likes": 4,
    "comments": 3,
    "privacy": "public"
@@ -271,9 +327,16 @@
   "kind": "symbols",
   "title_pattern": 6,
   "latest": {
-   "at": "2027-01-01T00:49:31+00:00",
-   "views": 164,
-   "likes": 1,
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 862,
+   "likes": 2,
+   "comments": 0,
+   "privacy": "public"
+  },
+  "day1": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 862,
+   "likes": 2,
    "comments": 0,
    "privacy": "public"
   }
@@ -286,10 +349,17 @@
   "kind": "kaomoji",
   "title_pattern": 7,
   "latest": {
-   "at": "2027-01-01T00:49:31+00:00",
-   "views": 472,
-   "likes": 9,
-   "comments": 3,
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 926,
+   "likes": 8,
+   "comments": 4,
+   "privacy": "public"
+  },
+  "day1": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 926,
+   "likes": 8,
+   "comments": 4,
    "privacy": "public"
   }
  },
@@ -301,10 +371,17 @@
   "kind": "symbols",
   "title_pattern": 8,
   "latest": {
-   "at": "2027-01-01T00:49:31+00:00",
-   "views": 226,
-   "likes": 4,
-   "comments": 1,
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 1104,
+   "likes": 9,
+   "comments": 10,
+   "privacy": "public"
+  },
+  "day1": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 1104,
+   "likes": 9,
+   "comments": 10,
    "privacy": "public"
   }
  },
@@ -316,8 +393,180 @@
   "kind": "kaomoji",
   "title_pattern": 1,
   "latest": {
-   "at": "2027-01-01T00:49:31+00:00",
-   "views": 258,
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 821,
+   "likes": 6,
+   "comments": 1,
+   "privacy": "public"
+  },
+  "day1": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 821,
+   "likes": 6,
+   "comments": 1,
+   "privacy": "public"
+  }
+ },
+ "ep-18": {
+  "video_id": "j-VDO4WYlr8",
+  "uploaded_at": "2027-01-01T01:49:00+00:00",
+  "title": "How do you say ⌃☯⌧➷♮⩳⎙⊁⡙⋵⫨⋪⣓⚧⡞⣿?",
+  "voice": "glitch",
+  "kind": "symbols",
+  "title_pattern": 2,
+  "latest": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 1418,
+   "likes": 12,
+   "comments": 10,
+   "privacy": "public"
+  }
+ },
+ "ep-19": {
+  "video_id": "kTvSgQbLgpA",
+  "uploaded_at": "2027-01-01T03:49:11+00:00",
+  "title": "TTS tries to read ٩{≧ᴥ≦}۶︵┻━┻",
+  "voice": "robot",
+  "kind": "kaomoji",
+  "title_pattern": 3,
+  "latest": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 533,
+   "likes": 2,
+   "comments": 2,
+   "privacy": "public"
+  }
+ },
+ "ep-20": {
+  "video_id": "gtTXlC37CuQ",
+  "uploaded_at": "2027-01-01T05:48:58+00:00",
+  "title": "Can you pronounce ⪙Ж⪗⡗⪘ ┶⋪ ◙≣☰⌫⪟┹➶?",
+  "voice": "8bit",
+  "kind": "symbols",
+  "title_pattern": 4,
+  "latest": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 973,
+   "likes": 3,
+   "comments": 1,
+   "privacy": "public"
+  }
+ },
+ "ep-21": {
+  "video_id": "P06l5GYC8no",
+  "uploaded_at": "2027-01-01T07:49:16+00:00",
+  "title": "┐|◉ﻌ◉|┌♪ read out loud by an animal",
+  "voice": "animal",
+  "kind": "kaomoji",
+  "title_pattern": 5,
+  "latest": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 373,
+   "likes": 1,
+   "comments": 5,
+   "privacy": "public"
+  }
+ },
+ "ep-22": {
+  "video_id": "as4SlQ6ohBQ",
+  "uploaded_at": "2027-01-01T11:49:05+00:00",
+  "title": "What does ⪱⇀☵⊆⩶⪌ ⎹┦⋾⢂☈⇳↻└⌁ sound like?",
+  "voice": "beep",
+  "kind": "symbols",
+  "title_pattern": 6,
+  "latest": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 859,
+   "likes": 0,
+   "comments": 4,
+   "privacy": "public"
+  }
+ },
+ "ep-23": {
+  "video_id": "ZQ3nZxHPg6g",
+  "uploaded_at": "2027-01-01T13:49:40+00:00",
+  "title": "I made TTS say ⊂⁽๑■ε■๑⁾つ?",
+  "voice": "glitch",
+  "kind": "kaomoji",
+  "title_pattern": 7,
+  "latest": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 973,
+   "likes": 2,
+   "comments": 4,
+   "privacy": "public"
+  }
+ },
+ "ep-24": {
+  "video_id": "oG8cPi3YZlo",
+  "uploaded_at": "2027-01-01T15:49:10+00:00",
+  "title": "Х⡄⋮⣸И⋍⏠⨣ ⛛⢯ ❶✸♽❋, but it's read by a robot",
+  "voice": "robot",
+  "kind": "symbols",
+  "title_pattern": 8,
+  "latest": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 336,
+   "likes": 2,
+   "comments": 2,
+   "privacy": "public"
+  }
+ },
+ "ep-25": {
+  "video_id": "yf2wTFO4rB4",
+  "uploaded_at": "2027-01-01T17:49:20+00:00",
+  "title": "How to pronounce |◉⌂◉|ﾉ?",
+  "voice": "8bit",
+  "kind": "kaomoji",
+  "title_pattern": 1,
+  "latest": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 895,
+   "likes": 3,
+   "comments": 2,
+   "privacy": "public"
+  }
+ },
+ "ep-26": {
+  "video_id": "bmFJYH6WQuM",
+  "uploaded_at": "2027-01-01T19:49:12+00:00",
+  "title": "How do you say ₽⣡⡩⊝⨠ъ❖♖₾⫃η⇒⫘⊡✣◊?",
+  "voice": "animal",
+  "kind": "symbols",
+  "title_pattern": 2,
+  "latest": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 844,
+   "likes": 8,
+   "comments": 6,
+   "privacy": "public"
+  }
+ },
+ "ep-27": {
+  "video_id": "E4ZkhrbDMhQ",
+  "uploaded_at": "2027-01-01T21:48:59+00:00",
+  "title": "TTS tries to read ε=ε=┌⁽*◉ᗜ◉*⁾┘",
+  "voice": "beep",
+  "kind": "kaomoji",
+  "title_pattern": 3,
+  "latest": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 402,
+   "likes": 0,
+   "comments": 0,
+   "privacy": "public"
+  }
+ },
+ "ep-28": {
+  "video_id": "BmPj2dWrQqk",
+  "uploaded_at": "2027-01-01T23:48:57+00:00",
+  "title": "Can you pronounce ≿➶⌄⢵☏⊿⪿⡴⇐∦ ┮⪝❟л⏅?",
+  "voice": "glitch",
+  "kind": "symbols",
+  "title_pattern": 4,
+  "latest": {
+   "at": "2027-01-02T00:49:42+00:00",
+   "views": 1,
    "likes": 0,
    "comments": 0,
    "privacy": "public"
